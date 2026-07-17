@@ -12,13 +12,24 @@ public class EduApoyosWebFactory : WebApplicationFactory<Program>
     {
         builder.ConfigureServices(services =>
         {
-            // Remover el DbContext registrado con SQL Server
-            var descriptor = services.SingleOrDefault(d =>
-                d.ServiceType == typeof(DbContextOptions<ApplicationDbContext>));
-            if (descriptor != null)
-                services.Remove(descriptor);
+            var dbContextDescriptors = services
+                .Where(d => d.ServiceType == typeof(DbContextOptions<ApplicationDbContext>) || d.ServiceType == typeof(DbContextOptions))
+                .ToList();
 
-            // Registrar el DbContext con SQLite In-Memory para aislamiento de pruebas
+            foreach (var descriptor in dbContextDescriptors)
+            {
+                services.Remove(descriptor);
+            }
+
+            var appDbContextDescriptors = services
+                .Where(d => d.ServiceType == typeof(ApplicationDbContext))
+                .ToList();
+
+            foreach (var descriptor in appDbContextDescriptors)
+            {
+                services.Remove(descriptor);
+            }
+
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseInMemoryDatabase("EduApoyosTestDb_" + Guid.NewGuid()));
         });

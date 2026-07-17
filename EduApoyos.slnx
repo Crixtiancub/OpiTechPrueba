@@ -9,4 +9,5 @@
     <Project Path="tests/EduApoyos.Tests.Integration/EduApoyos.Tests.Integration.csproj" />
     <Project Path="tests/EduApoyos.Tests.Unit/EduApoyos.Tests.Unit.csproj" />
   </Folder>
+  <Project Path="../../../../temp/pdfextract/pdfextract.csproj" />
 </Solution>

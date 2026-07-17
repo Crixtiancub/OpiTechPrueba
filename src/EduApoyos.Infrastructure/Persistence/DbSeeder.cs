@@ -9,8 +9,16 @@ public static class DbSeeder
 {
     public static async Task SeedAsync(ApplicationDbContext context, IPasswordHasher<Usuario> passwordHasher)
     {
-        // 1. Asegurar que las migraciones se apliquen
-        await context.Database.MigrateAsync();
+        // 1. Asegurar que la base de datos exista; para SQL Server se aplican migraciones,
+        //    mientras que para InMemory se usa EnsureCreated para evitar incompatibilidades.
+        if (context.Database.IsRelational())
+        {
+            await context.Database.MigrateAsync();
+        }
+        else
+        {
+            await context.Database.EnsureCreatedAsync();
+        }
 
         // Si ya hay usuarios, no hacemos seed
         if (await context.Usuarios.AnyAsync())

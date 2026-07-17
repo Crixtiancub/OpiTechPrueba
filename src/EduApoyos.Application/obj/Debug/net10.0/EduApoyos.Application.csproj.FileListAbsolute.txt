@@ -13,3 +13,4 @@ C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Application\obj\Debug\
 C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Application\obj\Debug\net10.0\refint\EduApoyos.Application.dll
 C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Application\obj\Debug\net10.0\EduApoyos.Application.pdb
 C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Application\obj\Debug\net10.0\ref\EduApoyos.Application.dll
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Application\obj\Debug\net10.0\EduApoyos.Application.sourcelink.json

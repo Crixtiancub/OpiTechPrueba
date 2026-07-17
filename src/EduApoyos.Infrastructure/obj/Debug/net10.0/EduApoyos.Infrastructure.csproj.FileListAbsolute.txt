@@ -17,3 +17,4 @@ C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Infrastructure\obj\Deb
 C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Infrastructure\obj\Debug\net10.0\EduApoyos.Infrastructure.pdb
 C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Infrastructure\obj\Debug\net10.0\EduApoyos.Infrastructure.genruntimeconfig.cache
 C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Infrastructure\obj\Debug\net10.0\ref\EduApoyos.Infrastructure.dll
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Infrastructure\obj\Debug\net10.0\EduApoyos.Infrastructure.sourcelink.json

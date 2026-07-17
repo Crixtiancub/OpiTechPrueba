@@ -8,22 +8,33 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 namespace EduApoyos.Infrastructure;
 
 public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services, 
-        IConfiguration configuration)
+        this IServiceCollection services,
+        IConfiguration configuration,
+        IHostEnvironment environment)
     {
-        // 1. Configurar Entity Framework Core con SQL Server
+        // 1. Configurar Entity Framework Core según el entorno.
+        //    En pruebas se usa InMemory para evitar depender de SQL Server.
         var connectionString = configuration.GetConnectionString("DefaultConnection") 
             ?? "Server=(localdb)\\mssqllocaldb;Database=EduApoyosDb;Trusted_Connection=True;MultipleActiveResultSets=true";
 
-        services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(connectionString, b => 
-                b.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName)));
+        if (environment.IsEnvironment("Testing"))
+        {
+            services.AddDbContext<ApplicationDbContext>(options =>
+                options.UseInMemoryDatabase("EduApoyosTestDb"));
+        }
+        else
+        {
+            services.AddDbContext<ApplicationDbContext>(options =>
+                options.UseSqlServer(connectionString, b =>
+                    b.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName)));
+        }
 
         // 2. Registrar Repositorios y Unit of Work
         services.AddScoped(typeof(IRepository<>), typeof(Repository<>));

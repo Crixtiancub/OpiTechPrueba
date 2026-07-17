@@ -13,7 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // 1. Registrar Servicios de Capas (Application e Infrastructure)
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddInfrastructure(builder.Configuration, builder.Environment);
 
 // 2. Registrar Controladores y Endpoints
 builder.Services.AddControllers();

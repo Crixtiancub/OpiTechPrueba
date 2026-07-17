@@ -76,6 +76,13 @@ public class ProblemDetailsMiddleware
                 problemDetails.Detail = badRequestException.Message;
                 break;
 
+            case UnauthorizedException unauthorizedException:
+                context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                problemDetails.Title = "No autorizado";
+                problemDetails.Status = StatusCodes.Status401Unauthorized;
+                problemDetails.Detail = unauthorizedException.Message;
+                break;
+
             default:
                 context.Response.StatusCode = StatusCodes.Status500InternalServerError;
                 problemDetails.Title = "Error interno del servidor";

@@ -1887,6 +1887,7 @@
           "EduApoyos.Domain": "1.0.0",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.10",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.10",
+          "Microsoft.EntityFrameworkCore.InMemory": "10.0.10",
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.10"
         },
         "runtime": {

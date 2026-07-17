@@ -36,7 +36,7 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, TokenDto>
         
         if (tokenDto == null)
         {
-            throw new BadRequestException("Credenciales incorrectas. Verifique su correo y contraseña.");
+            throw new UnauthorizedException("Credenciales incorrectas. Verifique su correo y contraseña.");
         }
 
         return tokenDto;

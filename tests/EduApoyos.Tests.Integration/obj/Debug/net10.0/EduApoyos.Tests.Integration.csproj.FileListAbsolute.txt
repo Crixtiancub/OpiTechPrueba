@@ -476,3 +476,4 @@ C:\Users\Crixtiancub\Desktop\Prueba OpiTech\tests\EduApoyos.Tests.Integration\ob
 C:\Users\Crixtiancub\Desktop\Prueba OpiTech\tests\EduApoyos.Tests.Integration\obj\Debug\net10.0\EduApoyos.Tests.Integration.pdb
 C:\Users\Crixtiancub\Desktop\Prueba OpiTech\tests\EduApoyos.Tests.Integration\obj\Debug\net10.0\EduApoyos.Tests.Integration.genruntimeconfig.cache
 C:\Users\Crixtiancub\Desktop\Prueba OpiTech\tests\EduApoyos.Tests.Integration\obj\Debug\net10.0\ref\EduApoyos.Tests.Integration.dll
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\tests\EduApoyos.Tests.Integration\obj\Debug\net10.0\EduApoyos.Tests.Integration.sourcelink.json

@@ -14,7 +14,7 @@ public class AuthControllerTests : IClassFixture<EduApoyosWebFactory>
     }
 
     [Fact]
-    public async Task Login_WithInvalidCredentials_ReturnsBadRequest()
+    public async Task Login_WithInvalidCredentials_ReturnsUnauthorized()
     {
         // Arrange
         var loginRequest = new { Email = "notexists@test.com", Password = "WrongPassword" };
@@ -23,7 +23,7 @@ public class AuthControllerTests : IClassFixture<EduApoyosWebFactory>
         var response = await _client.PostAsJsonAsync("/api/auth/login", loginRequest);
 
         // Assert
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Fact]
