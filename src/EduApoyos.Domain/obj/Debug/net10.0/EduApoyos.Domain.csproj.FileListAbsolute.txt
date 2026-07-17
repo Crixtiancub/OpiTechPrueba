@@ -1,0 +1,11 @@
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\bin\Debug\net10.0\EduApoyos.Domain.deps.json
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\bin\Debug\net10.0\EduApoyos.Domain.dll
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\bin\Debug\net10.0\EduApoyos.Domain.pdb
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\obj\Debug\net10.0\EduApoyos.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\obj\Debug\net10.0\EduApoyos.Domain.AssemblyInfoInputs.cache
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\obj\Debug\net10.0\EduApoyos.Domain.AssemblyInfo.cs
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\obj\Debug\net10.0\EduApoyos.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\obj\Debug\net10.0\EduApoyos.Domain.dll
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\obj\Debug\net10.0\refint\EduApoyos.Domain.dll
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\obj\Debug\net10.0\EduApoyos.Domain.pdb
+C:\Users\Crixtiancub\Desktop\Prueba OpiTech\src\EduApoyos.Domain\obj\Debug\net10.0\ref\EduApoyos.Domain.dll
