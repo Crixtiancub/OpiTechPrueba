@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "GAWxvg+jzcI=",
+  "dgSpecHash": "+HIOQHydd8Q=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Crixtiancub\\Desktop\\Prueba OpiTech\\tests\\EduApoyos.Tests.Unit\\EduApoyos.Tests.Unit.csproj",
+  "projectFilePath": "c:\\Users\\Crixtiancub\\Desktop\\Prueba OpiTech\\tests\\EduApoyos.Tests.Unit\\EduApoyos.Tests.Unit.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Crixtiancub\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
     "C:\\Users\\Crixtiancub\\.nuget\\packages\\coverlet.collector\\6.0.4\\coverlet.collector.6.0.4.nupkg.sha512",

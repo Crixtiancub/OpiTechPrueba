@@ -47,15 +47,14 @@ public class EstudiantesController : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet("{id}/solicitudes")]
+    [HttpGet("me/solicitudes")]
     [Authorize(Roles = "Estudiante")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
-    public async Task<IActionResult> GetStudentSolicitudes(Guid id)
+    public async Task<IActionResult> GetMySolicitudes()
     {
-        // El id de la ruta corresponde al UsuarioId del estudiante
-        var query = new GetEstudianteSolicitudesQuery(id, CurrentUserId);
+        var query = new GetEstudianteSolicitudesQuery(CurrentUserId, CurrentUserId);
         var result = await _mediator.Send(query);
         return Ok(result);
     }

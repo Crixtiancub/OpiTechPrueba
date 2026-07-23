@@ -7,7 +7,10 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using System.Security.Claims;
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +19,12 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration, builder.Environment);
 
 // 2. Registrar Controladores y Endpoints
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
+    });
 
 // 3. Configurar CORS para permitir comunicación con el Frontend (React 18 + Vite)
 builder.Services.AddCors(options =>
@@ -111,6 +119,7 @@ app.UseAuthorization();
 app.MapControllers();
 
 // 7. Migrar y Alimentar la Base de Datos automáticamente al levantar
+app.Logger.LogInformation("Entorno actual de la aplicación: {Environment}", app.Environment.EnvironmentName);
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
@@ -119,7 +128,7 @@ using (var scope = app.Services.CreateScope())
         var context = services.GetRequiredService<ApplicationDbContext>();
         var passwordHasher = services.GetRequiredService<IPasswordHasher<Usuario>>();
         
-        await DbSeeder.SeedAsync(context, passwordHasher);
+        await DbSeeder.SeedAsync(context, passwordHasher, app.Logger);
         app.Logger.LogInformation("Base de datos migrada y alimentada correctamente.");
     }
     catch (Exception ex)

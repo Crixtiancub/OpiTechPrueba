@@ -132,7 +132,7 @@ Al iniciar la aplicación, se crean automáticamente:
 | `POST` | `/api/auth/register` | Público | Registro de usuario |
 | `GET` | `/api/estudiantes` | Asesor | Listar estudiantes (paginado) |
 | `POST` | `/api/estudiantes` | Asesor | Crear estudiante |
-| `GET` | `/api/estudiantes/{id}/solicitudes` | Estudiante | Ver mis solicitudes |
+| `GET` | `/api/estudiantes/me/solicitudes` | Estudiante | Ver mis solicitudes |
 | `GET` | `/api/solicitudes` | Asesor | Listar solicitudes con filtros |
 | `POST` | `/api/solicitudes` | Asesor/Estudiante | Crear solicitud |
 | `GET` | `/api/solicitudes/{id}` | Asesor/Estudiante | Detalle con historial |

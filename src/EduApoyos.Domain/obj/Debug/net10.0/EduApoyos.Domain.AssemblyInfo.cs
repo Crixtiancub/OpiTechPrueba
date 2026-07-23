@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EduApoyos.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+712a3706b00919bc3f43e65f1aa5785d105088d5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+82cf9c59aa76a5817a2fc1806a4fadbae334c2de")]
 [assembly: System.Reflection.AssemblyProductAttribute("EduApoyos.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EduApoyos.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

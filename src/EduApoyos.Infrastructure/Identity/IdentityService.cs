@@ -5,6 +5,7 @@ using EduApoyos.Domain.Enums;
 using EduApoyos.Domain.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -17,28 +18,40 @@ public class IdentityService : IIdentityService
     private readonly IUnitOfWork _unitOfWork;
     private readonly IPasswordHasher<Usuario> _passwordHasher;
     private readonly IConfiguration _configuration;
+    private readonly ILogger<IdentityService> _logger;
 
     public IdentityService(
         IUnitOfWork unitOfWork, 
         IPasswordHasher<Usuario> passwordHasher, 
-        IConfiguration configuration)
+        IConfiguration configuration,
+        ILogger<IdentityService> logger)
     {
         _unitOfWork = unitOfWork;
         _passwordHasher = passwordHasher;
         _configuration = configuration;
+        _logger = logger;
     }
 
     public async Task<TokenDto?> AuthenticateAsync(string email, string password)
     {
-        var user = await _unitOfWork.Usuarios.GetByEmailAsync(email);
+        var normalizedEmail = email?.Trim().ToLowerInvariant() ?? string.Empty;
+        _logger.LogInformation("Authenticating user with email: {Email}", normalizedEmail);
+
+        var user = await _unitOfWork.Usuarios.GetByEmailAsync(normalizedEmail);
         if (user == null)
         {
+            _logger.LogWarning("No user found for email: {Email}", normalizedEmail);
+            var allUsers = await _unitOfWork.Usuarios.GetAllAsync();
+            _logger.LogWarning("Usuarios registrados: {Users}", string.Join(", ", allUsers.Select(u => u.Email)));
             return null;
         }
 
         var verificationResult = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password);
+        _logger.LogInformation("Password verification result for {Email}: {Result}", normalizedEmail, verificationResult);
+
         if (verificationResult == PasswordVerificationResult.Failed)
         {
+            _logger.LogWarning("Invalid password for email: {Email}", normalizedEmail);
             return null;
         }
 
@@ -70,7 +83,8 @@ public class IdentityService : IIdentityService
         string nombreCompleto, 
         RolUsuario rol)
     {
-        var existingUser = await _unitOfWork.Usuarios.GetByEmailAsync(email);
+        var normalizedEmail = email?.Trim().ToLowerInvariant() ?? string.Empty;
+        var existingUser = await _unitOfWork.Usuarios.GetByEmailAsync(normalizedEmail);
         if (existingUser != null)
         {
             return (false, Guid.Empty, new[] { "El correo electrónico ya está registrado." });
@@ -79,7 +93,7 @@ public class IdentityService : IIdentityService
         var user = new Usuario
         {
             Id = Guid.NewGuid(),
-            Email = email,
+            Email = normalizedEmail,
             NombreCompleto = nombreCompleto,
             Rol = rol,
             FechaRegistro = DateTime.UtcNow

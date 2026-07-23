@@ -15,8 +15,8 @@ export const getEstudiantes = (pageNumber = 1, pageSize = 10) =>
 export const createEstudiante = (data: CreateEstudianteRequest) =>
   apiClient.post<EstudianteDto>('/estudiantes', data);
 
-export const getEstudianteSolicitudes = (usuarioId: string) =>
-  apiClient.get<SolicitudApoyoDto[]>(`/estudiantes/${usuarioId}/solicitudes`);
+export const getEstudianteSolicitudes = () =>
+  apiClient.get<SolicitudApoyoDto[]>('/estudiantes/me/solicitudes');
 
 // SOLICITUDES
 export const getSolicitudes = (pageNumber = 1, pageSize = 10, estado?: string, tipoApoyo?: string) =>

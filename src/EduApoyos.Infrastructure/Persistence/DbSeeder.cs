@@ -2,12 +2,13 @@ using EduApoyos.Domain.Entities;
 using EduApoyos.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace EduApoyos.Infrastructure.Persistence;
 
 public static class DbSeeder
 {
-    public static async Task SeedAsync(ApplicationDbContext context, IPasswordHasher<Usuario> passwordHasher)
+    public static async Task SeedAsync(ApplicationDbContext context, IPasswordHasher<Usuario> passwordHasher, ILogger logger)
     {
         // 1. Asegurar que la base de datos exista; para SQL Server se aplican migraciones,
         //    mientras que para InMemory se usa EnsureCreated para evitar incompatibilidades.
@@ -31,7 +32,7 @@ public static class DbSeeder
         {
             Id = Guid.Parse("a8c9b208-8e6d-4720-bb62-0e24177c152a"),
             NombreCompleto = "Andrés Restrepo (Asesor)",
-            Email = "asesor@eduapoyos.com",
+            Email = "asesor@eduapoyos.com".Trim().ToLowerInvariant(),
             Rol = RolUsuario.Asesor,
             FechaRegistro = DateTime.UtcNow.AddMonths(-3)
         };
@@ -42,7 +43,7 @@ public static class DbSeeder
         {
             Id = Guid.Parse("b1f5e27a-e490-4841-ba69-cb14e21a28a2"),
             NombreCompleto = "Mateo Gómez (Estudiante)",
-            Email = "estudiante@eduapoyos.com",
+            Email = "estudiante@eduapoyos.com".Trim().ToLowerInvariant(),
             Rol = RolUsuario.Estudiante,
             FechaRegistro = DateTime.UtcNow.AddMonths(-2)
         };
@@ -185,5 +186,7 @@ public static class DbSeeder
         await context.HistorialEstados.AddRangeAsync(history1, history2_1, history2_2, history2_3, history3_1, history3_2, history3_3);
 
         await context.SaveChangesAsync();
+        var userCount = await context.Usuarios.CountAsync();
+        logger.LogInformation("Seed finalizado. Usuarios en la base de datos: {Count}", userCount);
     }
 }
